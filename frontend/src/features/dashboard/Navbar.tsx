@@ -1,4 +1,4 @@
-import { Activity, Bell, Moon, Search, Sun } from 'lucide-react'
+import { Bell, Moon, Search, Sun } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import type { Ref } from 'react'
 import { useTheme } from '@/theme'
@@ -45,9 +45,12 @@ export function Navbar({ activeIncidentCount, searchEnabled = true, onSearch, on
   return (
     <header className="flex h-14 min-w-0 shrink-0 items-center gap-2 border-b bg-card/60 px-3 backdrop-blur-md md:gap-3 md:px-5">
       <div className="flex shrink-0 items-center gap-2">
-        <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-          <Activity aria-hidden="true" size={16} />
-        </span>
+        <img
+          src={`${import.meta.env.BASE_URL}brand/logo.svg`}
+          alt=""
+          width={28}
+          height={28}
+        />
         <h1 className="text-sm font-semibold tracking-tight">PulseGrid</h1>
       </div>
       <Clock />

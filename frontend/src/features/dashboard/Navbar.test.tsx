@@ -22,6 +22,16 @@ function renderNavbar(activeIncidentCount: number | null = 0, searchEnabled = tr
 }
 
 describe('Navbar', () => {
+  it('shows only the decorative PulseGrid logo beside the heading', () => {
+    renderNavbar()
+    const heading = screen.getByRole('heading', { level: 1, name: 'PulseGrid' })
+    const logo = within(screen.getByRole('banner')).getByAltText('')
+
+    expect(logo).toHaveAttribute('src', '/brand/logo.svg')
+    expect(logo.nextElementSibling).toBe(heading)
+    expect(heading.parentElement?.children).toHaveLength(2)
+  })
+
   it('renders accessible controls without a demo indicator', async () => {
     const user = userEvent.setup()
     renderNavbar(2)
