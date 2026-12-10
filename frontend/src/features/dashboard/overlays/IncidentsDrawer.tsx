@@ -27,7 +27,7 @@ export function IncidentsDrawer({ incidents, services, onSelectService, unavaila
   }
   return (
     <div className="space-y-3 p-4">
-      {stale && <p className="text-[11px] text-muted-foreground">Showing last-known incident information.</p>}
+      {stale && <p className="text-xs text-muted-foreground">Showing last-known incident information.</p>}
       {incidents.active.length === 0 && incidents.resolved.length === 0
         ? <p className="rounded-md border border-dashed p-3 text-xs text-muted-foreground">No incidents to display</p>
         : <IncidentHistory incidents={incidents} services={services} onSelectService={onSelectService} />}

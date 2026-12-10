@@ -20,19 +20,21 @@ describe('StatusSummary', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 
-  it.each<[ServiceState[], string]>([
-    [['up'], 'All monitored services operational'],
-    [['unknown'], '1 service status unknown'],
-    [['up', 'unknown', 'unknown'], '2 service statuses unknown'],
-    [['unknown', 'down', 'down'], '2 services down'],
-  ])('uses the appropriate headline for %j', (states, headline) => {
+  it.each<[ServiceState[], string, string, string]>([
+    [['up'], 'All monitored services operational', 'text-op-text', 'bg-op'],
+    [['unknown'], '1 service status unknown', 'text-unknown', 'bg-unknown'],
+    [['up', 'unknown', 'unknown'], '2 service statuses unknown', 'text-unknown', 'bg-unknown'],
+    [['unknown', 'down', 'down'], '2 services down', 'text-down', 'bg-down'],
+  ])('uses the appropriate headline and accent for %j', (states, headline, textColor, dotColor) => {
     render(<StatusSummary connectionStatus="live" services={states.map((state, i) => makeService(`${i}`, state))} />)
-    expect(screen.getByRole('heading', { name: headline })).toBeInTheDocument()
+    const heading = screen.getByRole('heading', { name: headline })
+    expect(heading).toHaveClass(textColor)
+    expect(heading.previousElementSibling).toHaveClass(dotColor)
   })
 
   it('renders an empty collection without an invented health percentage or check time', () => {
     render(<StatusSummary connectionStatus="live" services={[]} />)
-    expect(screen.getByRole('heading', { name: 'No services monitored' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'No services monitored' })).toHaveClass('text-muted-foreground')
     expect(screen.getByText('0 services monitored')).toBeInTheDocument()
     expect(screen.queryByText('No service checks recorded')).not.toBeInTheDocument()
     expect(screen.queryByText(/% healthy/)).not.toBeInTheDocument()
@@ -59,7 +61,7 @@ describe('StatusSummary', () => {
     expect(counts.getAllByRole('listitem').map(chip => chip.textContent)).toEqual(['—Down', '—Operational', '—Unknown'])
     expect(counts.getByLabelText('Down count unavailable')).toBeInTheDocument()
     expect(screen.queryByText(/0 services monitored|% healthy/)).not.toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: unavailable ? 'Service statuses unavailable' : 'Loading service statuses…' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: unavailable ? 'Service statuses unavailable' : 'Loading service statuses…' })).toHaveClass('text-muted-foreground')
   })
 
   it.each<ConnectionStatus>(['connecting', 'live', 'reconnecting', 'offline'])('renders an accessible %s indicator without announcing counts', connectionStatus => {

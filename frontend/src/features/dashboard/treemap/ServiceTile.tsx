@@ -27,7 +27,7 @@ export function ServiceTile({ service, placement, onSelect }: { service: Service
       data-service-id={service.id}
       data-status={service.status.state}
       data-variant={variant}
-      className="service-tile absolute overflow-hidden rounded-md text-foreground"
+      className="service-tile absolute overflow-hidden"
       style={{ left: bounds.x, top: bounds.y, width: bounds.width, height: bounds.height }}
     >
       <button
@@ -35,14 +35,14 @@ export function ServiceTile({ service, placement, onSelect }: { service: Service
         aria-label={accessibleName}
         title={accessibleName}
         onClick={(event) => onSelect(service.id, event.currentTarget)}
-        className="block size-full cursor-pointer rounded-[inherit] text-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="block size-full cursor-pointer rounded-[inherit] text-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current"
       >
         <div aria-hidden="true" className="flex h-full min-w-0 flex-col items-center justify-center gap-1" style={{ padding }}>
           {showIdentity && !showCaption && <Icon size={12} className="absolute top-1 right-1" />}
           {showIdentity && <ServiceIdentity serviceId={service.id} name={service.name} size={identitySize} />}
           {showName && <p className="w-full min-w-0 truncate leading-[15px] font-medium" style={{ fontSize: nameSize }}>{service.name}</p>}
           {showCaption ? (
-            <p className="flex shrink-0 items-center justify-center gap-1 text-[10px] leading-[14px] text-foreground/80">
+            <p className="flex shrink-0 items-center justify-center gap-1 text-[10px] leading-[14px]">
               <Icon size={12} className="shrink-0" />{label}
             </p>
           ) : !showIdentity && contentHeight >= (showName ? 33 : 14) && contentWidth >= 14 ? (

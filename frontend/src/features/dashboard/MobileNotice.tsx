@@ -27,8 +27,8 @@ export function MobileNotice({ onDismiss }: { onDismiss: () => void }) {
   return (
     <aside aria-label="Larger-screen notice" className="flex min-w-0 shrink-0 items-start gap-2 border-b bg-card px-3 py-2 md:hidden">
       <div className="min-w-0 flex-1">
-        <h2 className="text-xs leading-4 font-semibold">Better on a larger screen</h2>
-        <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
+        <h2 className="text-sm font-semibold text-balance">Better on a larger screen</h2>
+        <p className="mt-1 max-w-[65ch] text-xs text-pretty text-muted-foreground">
           PulseGrid works on mobile, but the service map is easier to explore on a desktop.
         </p>
       </div>

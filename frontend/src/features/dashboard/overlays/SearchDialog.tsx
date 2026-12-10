@@ -54,8 +54,8 @@ export function SearchDialog({ services, onSelect }: { services: readonly Servic
               onSelect(active.id)
             }
           }}
-          placeholder="Search services or categories…"
-          className="h-12 w-full bg-transparent pr-12 pl-10 text-base focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring md:text-sm"
+          placeholder="Service or category"
+          className="h-12 w-full rounded-t-[11px] bg-transparent pr-12 pl-10 text-base focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
         />
       </div>
       <ul id={listID} role="listbox" aria-label="Matching services" className="min-h-0 max-h-80 overflow-y-auto overscroll-contain border-t">
@@ -72,14 +72,14 @@ export function SearchDialog({ services, onSelect }: { services: readonly Servic
           >
             <ServiceIdentity serviceId={service.id} name={service.name} size={20} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-medium">{service.name}</p>
-              <p className="truncate text-[10px] leading-4 text-muted-foreground">{getCategoryLabel(service.category)}</p>
+              <p className="text-sm font-medium wrap-break-word">{service.name}</p>
+              <p className="text-xs wrap-break-word text-muted-foreground">{getCategoryLabel(service.category)}</p>
             </div>
             <ServiceStatus state={service.status.state} />
           </li>
         ))}
       </ul>
-      <p role="status" className="shrink-0 border-t px-4 py-2 text-[11px] text-muted-foreground">
+      <p role="status" className="shrink-0 border-t px-4 py-2 text-xs text-pretty text-muted-foreground">
         {!normalized ? 'Search by service name or category.' : matches.length === 0 ? 'No services match your search.'
           : matches.length > 8 ? `Showing 8 of ${matches.length} matches. Refine your search.`
             : `${matches.length} ${matches.length === 1 ? 'service' : 'services'} found.`}

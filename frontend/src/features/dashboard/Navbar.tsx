@@ -17,7 +17,7 @@ function Clock() {
       aria-label="Current local time"
       aria-live="off"
       dateTime={now.toISOString()}
-      className="hidden font-mono text-[11px] text-muted-foreground tabular-nums md:block"
+      className="hidden translate-y-px font-mono text-[11px] text-muted-foreground tabular-nums md:block"
     >
       {new Intl.DateTimeFormat(undefined, {
         hour: '2-digit',
@@ -54,7 +54,7 @@ export function Navbar({ activeIncidentCount, searchEnabled = true, onSearch, on
         <h1 className="text-sm font-semibold tracking-tight">PulseGrid</h1>
       </div>
       <Clock />
-      <nav aria-label="Dashboard controls" className="ml-auto flex shrink-0 items-center gap-1 md:gap-1.5">
+      <nav aria-label="Dashboard controls" className="ml-auto flex shrink-0 items-center gap-1 font-sans md:gap-1.5">
         <button
           type="button"
           ref={searchButtonRef}

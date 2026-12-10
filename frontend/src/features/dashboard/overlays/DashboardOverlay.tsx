@@ -117,7 +117,7 @@ export function DashboardOverlay({ mode, title, focusKey, onDismiss, returnFocus
             id={titleID}
             tabIndex={-1}
             title={title}
-            className={mode === 'search' ? 'sr-only' : 'min-w-0 truncate text-sm font-semibold focus-visible:outline-2 focus-visible:outline-ring'}
+            className={mode === 'search' ? 'sr-only' : 'min-w-0 text-lg/5 font-[650] tracking-[-0.015em] text-balance wrap-break-word focus-visible:outline-2 focus-visible:outline-ring'}
           >
             {title}
           </h2>

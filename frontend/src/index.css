@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter-latin-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
@@ -22,6 +32,7 @@
   --color-live: var(--live);
 
   --color-op: var(--op);
+  --color-op-text: var(--op-text);
   --color-op-surface: var(--op-surface);
   --color-op-foreground: var(--foreground);
   --color-down: var(--down);
@@ -31,6 +42,7 @@
   --color-unknown-surface: var(--unknown-surface);
   --color-unknown-foreground: var(--foreground);
 
+  --font-inter: "Inter Variable", var(--font-sans);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius-md: calc(var(--radius) * 0.8);
 }
@@ -55,15 +67,16 @@
     --border: oklch(0.905 0.006 260);
     --input: oklch(0.905 0.006 260);
     --ring: oklch(0.6 0.02 260);
-    --live: oklch(0.62 0.16 150);
+    --live: oklch(0.51 0.13 150);
     --radius: 0.625rem;
 
-    --op: oklch(0.58 0.11 155);
-    --op-surface: oklch(0.84 0.12 155);
-    --down: oklch(0.56 0.21 27);
-    --down-surface: oklch(0.78 0.16 27);
-    --unknown: oklch(0.55 0.06 275);
-    --unknown-surface: oklch(0.85 0.07 275);
+    --op: oklch(0.54 0.115 154);
+    --op-text: oklch(0.48 0.105 154);
+    --op-surface: oklch(0.95 0.035 154);
+    --down: oklch(0.51 0.17 29);
+    --down-surface: oklch(0.94 0.032 29);
+    --unknown: oklch(0.51 0.105 273);
+    --unknown-surface: oklch(0.94 0.037 273);
   }
 
   .dark {
@@ -87,12 +100,13 @@
     --ring: oklch(0.55 0.02 260);
     --live: oklch(0.72 0.16 152);
 
-    --op: oklch(0.68 0.13 158);
-    --op-surface: oklch(0.34 0.09 158);
-    --down: oklch(0.68 0.2 25);
-    --down-surface: oklch(0.36 0.17 25);
-    --unknown: oklch(0.62 0.07 280);
-    --unknown-surface: oklch(0.32 0.065 280);
+    --op: oklch(0.79 0.125 154);
+    --op-text: var(--op);
+    --op-surface: oklch(0.29 0.052 154);
+    --down: oklch(0.76 0.13 29);
+    --down-surface: oklch(0.31 0.063 29);
+    --unknown: oklch(0.78 0.10 273);
+    --unknown-surface: oklch(0.32 0.058 273);
   }
 
   * {
@@ -100,6 +114,6 @@
   }
 
   body {
-    @apply bg-background font-sans text-sm text-foreground antialiased;
+    @apply bg-background font-inter text-sm text-foreground antialiased;
   }
 }
