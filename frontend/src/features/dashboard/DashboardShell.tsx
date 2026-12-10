@@ -71,13 +71,14 @@ export function DashboardShell({ services, incidents, connectionStatus, services
     <div className="flex min-h-dvh min-w-0 flex-col bg-background pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
       <Navbar
         activeIncidentCount={incidents?.active.length ?? null}
+        connectionStatus={connectionStatus}
         searchEnabled={searchEnabled}
         onSearch={(opener) => open({ kind: 'search' }, opener)}
         onIncidents={(opener) => open({ kind: 'incidents' }, opener)}
         searchButtonRef={searchButton}
         incidentsButtonRef={incidentsButton}
       />
-      <StatusSummary services={services} connectionStatus={connectionStatus} unavailable={servicesUnavailable} />
+      <StatusSummary services={services} unavailable={servicesUnavailable} />
       <MobileNotice onDismiss={() => fallbackFocus.current?.focus()} />
       <main aria-label="Service map" aria-busy={services === null && !servicesUnavailable} className="relative min-h-40 min-w-0 flex-1 overflow-hidden">
         {services === null ? servicesUnavailable ? (

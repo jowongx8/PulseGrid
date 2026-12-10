@@ -12,6 +12,20 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --animate-live-pulse: live-pulse 2s ease-in-out infinite;
+
+  @keyframes live-pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.75;
+    }
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
