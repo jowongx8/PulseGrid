@@ -88,19 +88,28 @@ it.each([0, 2])('keeps both resources loading after only an SSE error (readyStat
 
 it('latches only actual Live and preserves that presentation history through subsequent failures', () => {
   const { rerender } = render(app())
+  const indicator = screen.getByRole('status', { name: 'Dashboard connection' })
+  const summary = within(screen.getByRole('region', { name: 'Service status summary' }))
+  const health = summary.getByRole('status', { name: 'Service health updates' })
+  expect(screen.getByRole('banner')).toContainElement(indicator)
   vi.mocked(useLiveStatus).mockReturnValue(snapshot({ services: [alpha], transport: 'open', synchronization: 'synchronizing' }))
   rerender(app())
   expect(connection().getByText('Connecting')).toBeInTheDocument()
   vi.mocked(useLiveStatus).mockReturnValue(snapshot({ services: [alpha], transport: 'reconnecting', synchronization: 'unsynchronized' }))
   rerender(app())
   expect(connection().getByText('Offline')).toBeInTheDocument()
-  vi.mocked(useLiveStatus).mockReturnValue(snapshot({ services: [alpha], incidents, transport: 'open', synchronization: 'synchronized' }))
+  const liveSnapshot = snapshot({ services: [alpha], incidents, transport: 'open', synchronization: 'synchronized' })
+  vi.mocked(useLiveStatus).mockReturnValue(liveSnapshot)
   rerender(app())
   expect(connection().getByText('Live')).toBeInTheDocument()
+  expect(health).toBeEmptyDOMElement()
   for (const transport of ['reconnecting', 'closed', 'connecting', 'open'] as const) {
-    vi.mocked(useLiveStatus).mockReturnValue(snapshot({ services: [alpha], incidents, transport, synchronization: 'synchronizing' }))
+    vi.mocked(useLiveStatus).mockReturnValue({ ...liveSnapshot, transport, synchronization: 'synchronizing' })
     rerender(app())
-    expect(connection().getByText(transport === 'closed' ? 'Offline' : 'Reconnecting')).toBeInTheDocument()
+    expect(screen.getByRole('status', { name: 'Dashboard connection' })).toBe(indicator)
+    expect(indicator).toHaveTextContent(transport === 'closed' ? 'Offline' : 'Reconnecting')
+    expect(screen.getByRole('status', { name: 'Service health updates' })).toBe(health)
+    expect(health).toBeEmptyDOMElement()
   }
 })
 

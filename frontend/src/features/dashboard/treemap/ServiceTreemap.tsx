@@ -38,7 +38,7 @@ export function ServiceTreemap({ services, onSelectService }: { services: readon
             <h2
               id={`${headingPrefix}-${category}`}
               className={label
-                ? 'absolute truncate px-1 text-[10px] leading-[18px] font-semibold tracking-wider text-muted-foreground/80 uppercase'
+                ? 'absolute -translate-y-[3px] truncate px-1 text-xs leading-[18px] font-semibold text-muted-foreground'
                 : 'sr-only'}
               style={label ? { left: label.x, top: label.y, width: label.width, height: label.height } : undefined}
             >

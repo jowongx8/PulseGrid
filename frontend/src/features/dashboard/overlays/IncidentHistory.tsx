@@ -1,5 +1,6 @@
 import type { IncidentsResponse, ServiceDTO } from '@/data/contracts'
 import { compareTimestamps } from '@/data/timestamps'
+import { servicePresentation } from '../service-presentation'
 import { formatTimestamp } from '../timestamps'
 
 interface IncidentHistoryProps {
@@ -32,12 +33,12 @@ export function IncidentHistory({ incidents, services, onSelectService }: Incide
                 const content = (
                   <>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="min-w-0 truncate text-sm font-medium">{service?.name ?? `Unavailable service (${incident.serviceId})`}</span>
-                      <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] leading-4 ${active ? 'bg-down-surface' : 'bg-op-surface'}`}>{active ? 'Ongoing' : 'Resolved'}</span>
+                      <span className="min-w-0 text-sm font-medium wrap-break-word">{service?.name ?? `Unavailable service (${incident.serviceId})`}</span>
+                      <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-xs ${servicePresentation[active ? 'down' : 'up'].badge}`}>{active ? 'Ongoing' : 'Resolved'}</span>
                     </div>
-                    <p className="mt-1 text-[11px] text-muted-foreground">Started: <time dateTime={incident.startedAt}>{formatTimestamp(incident.startedAt)}</time></p>
-                    {!active && <p className="mt-1 text-[11px] text-muted-foreground">{incident.resolvedAt === null ? 'Resolution time unavailable' : <>Resolved: <time dateTime={incident.resolvedAt}>{formatTimestamp(incident.resolvedAt)}</time></>}</p>}
-                    {!service && <p className="mt-1 text-[11px] text-muted-foreground">Service details unavailable.</p>}
+                    <p className="mt-1 text-xs text-muted-foreground">Started: <time className="tabular-nums" dateTime={incident.startedAt}>{formatTimestamp(incident.startedAt)}</time></p>
+                    {!active && <p className="mt-1 text-xs text-muted-foreground">{incident.resolvedAt === null ? 'Resolution time unavailable' : <>Resolved: <time className="tabular-nums" dateTime={incident.resolvedAt}>{formatTimestamp(incident.resolvedAt)}</time></>}</p>}
+                    {!service && <p className="mt-1 text-xs text-muted-foreground">Service details unavailable.</p>}
                   </>
                 )
                 return (

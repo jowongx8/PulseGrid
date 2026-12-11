@@ -1,7 +1,7 @@
 import { CircleCheck, CircleHelp, OctagonX } from 'lucide-react'
 
 export const servicePresentation = {
-  up: { label: 'Operational', Icon: CircleCheck, surface: 'bg-op-surface', dot: 'bg-op' },
-  down: { label: 'Down', Icon: OctagonX, surface: 'bg-down-surface', dot: 'bg-down' },
-  unknown: { label: 'Unknown', Icon: CircleHelp, surface: 'bg-unknown-surface', dot: 'bg-unknown' },
+  up: { label: 'Operational', Icon: CircleCheck, badge: 'bg-op-surface text-op-text', dot: 'bg-op' },
+  down: { label: 'Down', Icon: OctagonX, badge: 'bg-down-surface text-down', dot: 'bg-down' },
+  unknown: { label: 'Unknown', Icon: CircleHelp, badge: 'bg-unknown-surface text-unknown', dot: 'bg-unknown' },
 }
